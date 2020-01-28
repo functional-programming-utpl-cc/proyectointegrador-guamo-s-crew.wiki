@@ -57,3 +57,68 @@
     acceso a la DataSe y otra variable para definir la estructura de la fecha
 
 </p>
+<h3>Solucion del ejercicio 9</h3>
+
+<p>
+    Para el noveno ejercicio se pidió la actividad del usuario, es decir, su nombre de usuario, su número de seguidores, su 
+    número de amigos, los tweets realizados y los retweets realizados. Para encontrar estos datos se siguieron los 
+    siguientes pasos: 
+
+    1. En primer lugar, se creó una nueva clase llamada UserTweet, la cual con tiene los datos: username el cual será un 
+       string, text que igualmente será un string y por último isRt el cual es de tipo boolean. Esta clase será utilizada 
+       más adelante para la obtención de los datos de tweets y retweets de cada usuario. 
+
+    2. En segundo lugar, se creó una función para obtener el promedio de amigos y seguidores de cada usuario, la razón por 
+       la que se decidió obtener el promedio es porque el número de amigos y seguidores de un usuario que aparece varias 
+       veces dentro de archivo csv varía casi siempre. Para la función primero se especificaron los tipos de datos que 
+       recibirá esta función, en este caso serán dos datos el primero es de tipo List[Tuple3[String, Double, Double]], es 
+       decir una lista de tuplas. Cada una de las tuplas contendrá tres datos los cuales son string, double y una vez más 
+       double. El segundo dato que recibirá la función fue de tipo Boolean. 
+    3. Dentro de la función, se creó una función lambda, la cual sirve para calcular el promedio de estudiantes y 
+       seguidores, se especifica que recibirá una lista de Doubles, y que debe sumar cada uno de los datos de la lista y 
+       dividirlos para el tamaño de esta. 
+
+    4. Seguido a esto se creó un valor el cual contiene una lista de tuplas, dentro de las tuplas existirán dos datos, el 
+       primero será el número de seguidores que tiene un usuario y el segundo será el número de amigos. 
+
+    5. Ahora se debe utilizar el dato Boolean que se especificó en la creación de la función, en caso de ser verdadero 
+       significa que es un seguidor, por lo que se utilizara el valor de la columna uno de la lista de tuplas creada en el 
+       paso anterior, se envían los datos de esta columna a una lista y por último a esta lista se la envía a la función 
+       lambda creada en el paso número tres. En caso de que el dato Boolean sea falso significa que es un amigo y no un 
+       seguidor, se sigue la misma lógica, pero se utilizara la segunda columna de la lista de tuplas ya que esta contiene 
+       los amigos del usuario. 
+
+    6. Después de crear la función que obtendrá el promedio de amigos y seguidores de cada usuario ahora se debe crear una 
+       función que separe los tweets de los retweets. Esta función solo recibirá un dato tipo String. A este dato tipo 
+       String se le pondrán los comandos toLowerCase para convertirlo en minúsculas y luego el comando startsWith y “rt” 
+       entre paréntesis, de esta manera si cumple con esta condición significa que es un retweet y en caso de que no se 
+       cumpla significa que es un tweet. 
+
+    7. Se creo un valor que contiene un mapa que tiene como llave un dato con esta estructura (usuario, true) o en su 
+       defecto (usuario, false) y como llave el número de veces que se repite esta estructura lo que se puede traducir en 
+       el número de tweets y retweets de un usuario. Para explicar esto de una mejor manera se siguen los siguientes pasos:
+ 
+       7.1. Ahora se utiliza la clase creada en el primer paso, se utiliza el comando map y se piden tres datos, el nombre 
+            de usuario, sus tweets y una vez más los tweets, pero ejecutado la función creada en el paso seis. 
+
+       7.2. Actualmente tenemos una lista de tuplas que tiene tres columnas, usuario, tweets y un dato Boolean que puede 
+            ser true o false. Si es true significa que es un retweets si es false es un tweet. 
+
+       7.3. Utilizando groupBy se agruparon los datos por el nombre de usuario y un dato Boolean. Ahora se tiene un mapa 
+            que como llave se tiene la estructura (usuario, true) o (usuario, false) y como llave los tweets que cumplen 
+            con esta llave. 
+
+       7.4. Por último, se utiliza map para recorrer cada uno de los datos del mapa y utilizando length se obtiene un mapa 
+            que tiene como llave la estructura especificada en el paso anterior y como valor un número que contiene cuantas 
+            veces se repitió esta estructura. 
+
+    8. Por último, para crear una lista de tuplas, las cuales contengan los datos requeridos por el problema, para empezar, 
+       se utiliza map para traer los datos del usuario, seguidores y amigos. Utilizando groupBy se utiliza se agrupa estos 
+       datos por el nombre de usuario de esta manera se crea un mapa que tiene como llave el usuario y como valor una tupla 
+       de tres datos con el nombre de usuario, el número de seguidores y el número de amigos. Una vez más utiliza map para 
+       crear una lista con el primer dato el nombre de usuario, para el segundo dato se envía la tupla y true a la función 
+       del paso dos para obtener el promedio de numero de amigos, para el tercer dato se utiliza una vez más la función de 
+       paso dos, pero esta vez se le envía false en lugar de true. Para el cuarto dato se utiliza get para del mapa creado 
+       en el paso siete y se pide el valor que cumpla con la estructura (usuario, false) y en caso de que no existe 
+       devuelva cero. De la misma manera para el quinto dato, pero la estructura que se pide será (usuario, true).
+</p>
