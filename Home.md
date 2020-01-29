@@ -45,9 +45,20 @@
     crear funciones extra.  Como dato a destacar existe la función nativa Either cumple una
     acción similar, pero de manera más limitada.
     <br><br>
+    <b>Scala.collection.immutable.ListMap: </b>
 </p>
+
 ```scala
-scala.util.{Try, Success, Failure}
+import java.io.File
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+import scala.collection.immutable.ListMap
+import scala.util.{Failure, Success, Try}
+import kantan.csv._
+import kantan.csv.ops._
+import kantan.csv.generic._
+import kantan.csv.java8.localDateTimeDecoder
 ```
 <h3>Algoritmo</h3>
 
@@ -86,40 +97,62 @@ scala.util.{Try, Success, Failure}
     siempre comenzaban con las letras RT, por lo que gracias a esta característica fue más
     sencillo separarlos. Para esto se siguieron los siguientes pasos:<br>
     1.	Primero se creó un valor que almacene la cantidad de Re tweets con su día
-    correspondiente. Se utilizo ListMap para que se almacene todo esto dentro de un
+    correspondiente. Se utilizo <i>ListMap</i> para que se almacene todo esto dentro de un
     diccionario, siendo las llaves el día y los valores correspondientes el número de
     Re tweets.<br><br>
-    2.	En segundo lugar, se utilizaron los comandos filter y startsWith. El primero servirá
+    2.	En segundo lugar, se utilizaron los comandos <i>filter</i> y <i>startsWith</i>. El primero servirá
     para seleccionar todos aquellos valores que cumplan con cierta condición y esta condición
     será el segundo comando, el cual sirve para encontrar todos los valores que empiecen con
     una letra o palabra determinada. <br><br>
     3.	Ahora que se tienen todos los Re tweets el tercer paso será obtener el día de cada
-    uno de estos para lo que se utilizaron los comandos map y getDayOfMonth. Ya que los
+    uno de estos para lo que se utilizaron los comandos <i>map</i> y <i>getDayOfMonth</i>. Ya que los
     Re tweets que se obtuvieron antes se almacenaron en una lista se utiliza el comando
-    map para recorrer la misma y el comando getDayOfMonth para esta vez obtener el día en
+    map para recorrer la misma y el comando <i>getDayOfMonth</i> para esta vez obtener el día en
     el que fueron publicados durante ese mes.<br><br>
     4.	En este punto ya se tienen los Re tweets y el día en el que fueron publicados por lo
     que el siguiente paso será asignar cada uno de ellos con su día correspondiente. Para
-    esto está el comando groupBy. Este comando juntara todos los Re tweets y su día en un
+    esto está el comando <i>groupBy</i>. Este comando juntara todos los Re tweets y su día en un
     diccionario. En este las llaves serán el día y los valores una lista que contiene todos
     los Re tweets que fueron publicados ese día.<br><br>
     5.	En el quinto paso se va a contar cuantos Re tweets se tiene en las listas para de
     esta manera saber al fin cuantos Re tweets fueron publicados ese día. Se utiliza una vez
-    más el comando map para recorrer cada valor del diccionario y se le pide que devuelva,
-    haciendo uso del comando length, se obtiene el día y el número de valores en cada lista,
+    más el comando <i>map</i> para recorrer cada valor del diccionario y se le pide que devuelva,
+    haciendo uso del comando <i>length</i>, se obtiene el día y el número de valores en cada lista,
     en otras palabras, el día de publicación y el numero correspondiente de Re tweets.<br><br>
-    6.	Por último, se utilizan los comandos toSeq y sortWith para ordenar los Re tweets en
+    6.	Por último, se utilizan los comandos <i>toSeq</i> y <i>sortWith</i> para ordenar los Re tweets en
     función a la hora del día<br><br>
     La segunda parte de este ejercicio es, de la misma manera, obtener todos los tweets por
     dia del mes. Para esta parte pudimos comprobar que es posible utilizar el mismo código
     con un cambio menor. Al principio del código al momento de separar los Re tweets de
-    los tweets, en lugar de utilizar el comando filter (que se utilizó para obtener datos
-    que cumplan una condición en específico) se utiliza el comando filterNot que, al
+    los tweets, en lugar de utilizar el comando <i>filter</i> (que se utilizó para obtener datos
+    que cumplan una condición en específico) se utiliza el comando <i>filterNot</i> que, al
     contrario del anterior, filtra todos los datos que no cumplan con una condición
     especifica. Esta condición fue todos los tweets que comenzaran con las letras RT
     por lo que esta vez tomará todos los tweets en lugar de los Re tweets.
 </p>
 
+```scala
+//first Sentence
+
+// organizar retweet por día
+
+val retweetperDay = ListMap(values.filter(tweet => tweet.text.startsWith("RT"))
+  .map(tweet => tweet.time.getDayOfMonth).groupBy(identity).map({case(k, v) => (k, v.length)})
+  .toSeq.sortWith(_._1 > _._1): _*)
+val out2 = java.io.File.createTempFile("retweetperDay.csv", "csv")
+val retweetcsv = out2.asCsvWriter[(Int, Int)](rfc.withHeader("Day", "Retweet N") )
+retweetperDay.foreach(retweetcsv.write(_) )
+retweetcsv.close()
+
+// Organizar tweet por día
+val tweetperDay = ListMap(values.filterNot(tweet => tweet.text.startsWith("RT"))
+  .map(tweet => tweet.time.getDayOfMonth).groupBy(identity).map({case(k, v) => (k, v.length)})
+  .toSeq.sortWith(_._1 > _._1): _*)
+val out3 = java.io.File.createTempFile("tweetperDay.csv", "csv")
+val tweetcsv = out3.asCsvWriter[(Int, Int)](rfc.withHeader("Day", "Tweet N") )
+tweetperDay.foreach(tweetcsv.write(_) )
+tweetcsv.close()
+```
 <h3>Ejercicio 2 </h3>
 
 <p>
@@ -127,26 +160,49 @@ scala.util.{Try, Success, Failure}
     hora del dia. La resolución de este ejercicio igual que el anterior pero solo realizando
     un cambio por lo que se lo explicara de manera resumida.<br><br>
     Tomando la resolución del anterior ejercicio en el paso número tres se utilizó el comando
-    getDayOfMonth para obtener el dia del mes en el que se publicó el Re tweets. En lugar de
-    utilizar este comando se lo sustituirá por getHour, su función es parecida, pero este
+    <i>getDayOfMonth</i> para obtener el dia del mes en el que se publicó el Re tweets. En lugar de
+    utilizar este comando se lo sustituirá por <i>getHour</i>, su función es parecida, pero este
     extraerá la hora del dia en el que fue publicado el Re tweet y no el día del mes.
 <br><br>
     En la segunda parte del ejercicio para obtener la hora y el número de tweets publicados,
     una vez más la resolución será la misma que en el primer ejercicio. Se reemplaza el
-    comando filter por filterNot para obtener los tweets en lugar de los Re tweets y el
-    comando getDayOfMonth por getHour para obtener la hora del dia en lugar del día del
+    comando <i>filter</i> por <i>filterNot</i> para obtener los tweets en lugar de los Re tweets y el
+    comando <i>getDayOfMonth</i> por <i>getHour</i> para obtener la hora del dia en lugar del día del
     mes.
 </p>
 
+```scala
+//Second Sentence
+
+// Organizar retweet por hora
+val retweetperHour = ListMap(values.filter(tweet => tweet.text.startsWith("RT"))
+  .map(tweet => tweet.time.getHour).groupBy(identity).map({case(k, v) => (k, v.length)})
+  .toSeq.sortWith(_._1 > _._1): _*)
+val retweetHour = retweetperHour.map(x=> x._2).sum
+val out4 = java.io.File.createTempFile("retweetperHour.csv", "csv")
+val retweetHourcsv = out4.asCsvWriter[(Int, Int)](rfc.withHeader("Hour", "Retweet N") )
+retweetperHour.foreach(retweetHourcsv.write(_) )
+retweetHourcsv.close()
+
+// Organizar tweet por hora
+val tweetperHour = ListMap(values.filterNot(tweet => tweet.text.startsWith("RT"))
+  .map(tweet => tweet.time.getHour).groupBy(identity).map({case(k, v) => (k, v.length)})
+  .toSeq.sortWith(_._1 > _._1): _*)
+val tweetHour = tweetperHour.map(x=> x._2).sum
+val out5 = java.io.File.createTempFile("tweetperHour.csv", "csv")
+val tweetHourcsv = out5.asCsvWriter[(Int, Int)](rfc.withHeader("Hour", "Tweet N") )
+tweetperHour.foreach(tweetHourcsv.write(_) )
+tweetHourcsv.close()
+```
 <h3>Ejercicio 3</h3>
 
 <p>
     El tercer ejercicio solicita enlistar las aplicaciones con las que se realizo los tweets,
     al momento de aplicar la lógica del segundo ejercicio con la sustitución de
-    tweet.tieme.getHour por tweet.source puesto que la información necesaria se encuentra en
-    la columna source, se reconoció la existencia de una url dentro del String<br><br>
+    <i>tweet.time.getHour</i> por <i>tweet.source</i> puesto que la información necesaria se encuentra en
+    la columna source, se reconoció la existencia de una url dentro del <i>String</i><br><br>
     Para solventar este contratiempo se procedió a dividir la lista con el método <i>Split</i> ,
-    el cual separa un String en arreglos en función de un carácter el cual establece el
+    el cual separa un <i>String</i> en arreglos en función de un carácter el cual establece el
     usuario, en este caso “>”. Una vez separado los datos la lista pasa a convertir en un
     arreglo por lo que se puede acceder a la posición (1), el cual contiene el nombre de la
     aplicación que se uso para publicar el tweet más el carácter “</a>”, para eliminar los
@@ -154,6 +210,19 @@ scala.util.{Try, Success, Failure}
     caracteres por otro en este caso un espacio vacío.
 </p>
 
+```scala
+val apps = ListMap(values.filterNot(tweet => tweet.text.startsWith("RT"))
+  .map(tweet => tweet.source.split (">").toList).groupBy(identity)
+  .map({case(k, v) => (k, v.length)}).toSeq.sortWith(_._2 > _._2): _*)
+
+val out6 = java.io.File.createTempFile("apps.csv", "csv")
+
+val appsCsv = out6.asCsvWriter[(List[String], Int)](rfc.withHeader("Aplicacion", "Cantidad de Usuarios"))
+
+apps.foreach(appsCsv.write(_))
+
+appsCsv.close()
+```
 <h3>Ejercicio 4</h3>
 <p>
     En el problema número cuatro se requería obtener la distribución de hashtags, es decir,
@@ -162,35 +231,50 @@ scala.util.{Try, Success, Failure}
     datos en formato json y contiene los datos de cada tweet, sus hashtags, si existió una
     mención, si contuvo fotos y/o videos o si habían urls. Para solucionar este problema se
     siguió la siguiente ruta:<br><br>
-    1.	Para empezar, se necesitan obtener los hashtags existentes en la columna entities_str
-    por lo que se utiliza el comando map para recorrer los datos de la lista de tuplas llamada
-    values que contiene todos los datos del archivo csv, se utiliza ujson.read y entre
-    paréntesis entitiesStr para de esta manera especificar que se necesitan los datos
+    1.	Para empezar, se necesitan obtener los hashtags existentes en la columna <i>entities_str</i>
+    por lo que se utiliza el comando <i>map</i> para recorrer los datos de la lista de tuplas llamada
+    values que contiene todos los datos del archivo csv, se utiliza <i>ujson.read</i> y entre
+    paréntesis <i>entitiesStr</i> para de esta manera especificar que se necesitan los datos
     de esta columna y que están en formato json.<br><br>
-    2.	Ahora que se accedió a la columna entitiesStr se utiliza obj y entre paréntesis
+    2.	Ahora que se accedió a la columna <i>entitiesStr</i> se utiliza <i>obj</i> y entre paréntesis
     “hashtags” con esto se obtienen los datos del objeto “hashtags” dentro de cada json, es
     decir, con esto se obtiene cada hashtag existente en cada tweet.<br><br>
-    3.	Una vez que se obtuvieron los hashtags de cada tweet se utiliza el comando arr para
-    que todos los hashtags se almacenen en un arreglo y se utiliza length para contar el
+    3.	Una vez que se obtuvieron los hashtags de cada tweet se utiliza el metodo <i>arr</i> para
+    que todos los hashtags se almacenen en un arreglo y se utiliza <i>length</i> para contar el
     tamaño de cada arreglo. A través esto se lograron obtener el número de hashtags que
     existen en cada uno de los tweets.<br><br>
     4.	El siguiente paso fue los tweets en función de la cantidad de hashtags que posee,
-    para esto, se utilizó primero el comando groupBy para enviar todos los datos a un
+    para esto, se utilizó primero el comando <i>groupBy</i> para enviar todos los datos a un
     diccionario, el cual contiene como llave el número de hashtags que pueden contener los
     tweets y como valor una lista con los tweets que cumplen con esa cantidad de hashtags.
     <br><br>
-    5.	Por último, se utiliza los comandos map y length, utilizando el map para recorrer
+    5.	Por último, se utiliza los comandos <i>map</i> y <i>length</i>, utilizando el map para recorrer
     el diccionario se obtiene la llave (que contiene el número de hashtags que contiene cada
-    tweet) y como valor en lugar de la lista que contenía los tweets, se utiliza length para
+    tweet) y como valor en lugar de la lista que contenía los tweets, se utiliza <i>length</i> para
     obtener el tamaño de dicha lista.<br><br>
 </p>
+
+```scala
+// Fourth Sentence distribución de hashtags
+
+val hashtagsN = values.map(tweet => ujson.read(tweet.entitiesStr).obj("hashtags").arr.length)
+  .groupBy(identity).map({case (k, v) => (k, v.length)})
+
+val outHashtags = java.io.File.createTempFile("hashtagsN.csv", "csv")
+
+val writerHashtags = outHashtags.asCsvWriter[(Int, Int)](rfc.withHeader("hashtagN", "count"))
+
+hashtagsN.foreach(writerHashtags.write(_))
+
+writerHashtags.close()
+```
 <h3> Ejercicio 5, 6 y 7</h3>
 <p>
     Para los siguiente tres ejercicios los cuales son: la distribución de menciones,
     distribución de urls y distribución de menciones, se puede utilizar la misma lógica del
     cuarto ejercicio (la distribución de hashtags) lo que va a diferir de un problema a otro
     va a ser el objeto que se va a llamar. En el paso numero dos se especifica que se utiliza
-    el comendo obj y se escribió “hashtags” entre paréntesis, en el caso de la distribución
+    el metodo <i>obj</i> y se escribió “hashtags” entre paréntesis, en el caso de la distribución
     de menciones en lugar de escribir<br><br>
     hashtags se lo reemplazará por “user_mentions”, en el caso de los urls se lo sustituirá
     por “urls” y por último en el caso de la distribución de media se utilizará “media”.
@@ -198,14 +282,30 @@ scala.util.{Try, Success, Failure}
     Cabe recalcar que en la distribución de media existe una particularidad, el objeto
     no pertenece a la estructura por defecto del json y solo existe cuando es utilizado,
     por lo que obtenemos una excepción de scala, para resolver esto se utilizar las
-    librerías: Try, Success y Failure, las cuales existen específicamente para resolver
+    librerías: <i>Try, Success y Failure</i>, las cuales existen específicamente para resolver
     excepciones. Para implementar esto se utilizó la siguiente ruta:<br><br>
-    1. Se escribió Try seguido de llaves encerrando todo desde ujson hasta length, para de
-    esta manera obtener una lista con Success y Failure.<br><br>
-    2. En segundo lugar, se utiliza map y case, para de esta manera especificarle al programa
-    que en caso de recibir un Success devuelva el dato que se obtuvo y en caso de obtener un
-    Failure devuelva un 0, ya que esto significaría que el tweet no contiene media.<br><br>
+    1. Se escribió <i>Try</i> seguido de llaves encerrando todo desde ujson hasta <i>length</i>, para de
+    esta manera obtener una lista con <i>Success</i> y <i>Failure</i>.<br><br>
+    2. En segundo lugar, se utiliza <i>map</i> y case, para de esta manera especificarle al programa
+    que en caso de recibir un <i>Success</i> devuelva el dato que se obtuvo y en caso de obtener un
+    <i>Failure</i> devuelva un 0, ya que esto significaría que el tweet no contiene media.<br><br>
 </p>
+
+```scala
+// Seven Sentence:
+
+// Manejo de json y uso del objeto media usando Try
+val mediaN = values.map(tweet => Try{ujson.read(tweet.entitiesStr).obj("media").arr.length}).map(result => result match{
+  case Success(s) => s
+  case Failure(e) => 0
+}).groupBy(identity).map({case (k, v) => (k, v.length)})
+
+//Creación de un archivo temporal
+val outMedia = java.io.File.createTempFile("media.csv", "csv")
+val writerMedia = outMedia.asCsvWriter[(Int, Int)](rfc.withHeader("mediaN", "count"))
+mediaN.foreach(writerMedia.write(_))
+writerMedia.close()
+```
 <h3>Ejercicio 8</h3>
 <p>
     El coeficiente de correlación de Pearson es una prueba que identifica la relación entre
@@ -249,6 +349,40 @@ scala.util.{Try, Success, Failure}
     covarianza por el producto de las desviaciones.
 </p>
 
+```scala
+//Eighth Sentence: Cálculo Covarianza de correlación de Pearson
+
+
+//Cálculo de la media marginal
+val friendsMarginal = values.map(tweet => tweet.userFriendsCount).sum /
+  values.length.toDouble
+val followersMarginal = values.map(tweet => tweet.userFollowersCount).sum /
+  values.length.toDouble
+
+//Cálculo de la desviación
+val friendsDesv =math.sqrt((values.map(tweet => math.pow(tweet.userFriendsCount,2)).sum) /
+  values.length.toDouble -
+  math.pow(friendsMarginal,2))
+val followersDesv =math.sqrt((values.map(tweet => math.pow(tweet.userFollowersCount,2)).sum) /
+  values.length.toDouble -
+  math.pow(followersMarginal,2))
+
+//Cálculo de la covarianza
+val covarianza = values.map(tweet => tweet.userFriendsCount * tweet.userFollowersCount).sum /
+values.length - friendsMarginal * followersMarginal
+
+//Cálculo Covarianza de correlación de Pearson
+val pearson = covarianza / (friendsDesv * followersDesv)
+
+//Coordenas para el gráfico
+val friendsFollowers = values.map(tweet => (tweet.userFriendsCount, tweet.userFollowersCount))
+
+//Creación de un archivo temporal
+val outPearson = java.io.File.createTempFile("pearson.csv", "csv")
+val writerPearson = outPearson.asCsvWriter[(Double, Double)](rfc.withHeader("x", "y"))
+friendsFollowers.foreach(writerPearson.write(_))
+writerPearson.close()
+```
 <h3>Ejercicio 9</h3>
 
 <p>
@@ -315,6 +449,45 @@ scala.util.{Try, Success, Failure}
     devuelva cero. De la misma manera para el quinto dato, pero la estructura que se pide será (usuario, true).
 </p>
 
+```scala
+// Nineth Sentence: Comportamiento del usuario
+case class UserTweet(username: String, text: String, isRt: Boolean)
+
+def processFFCounters (ffData: List[Tuple3[String, Double, Double]],
+                       isFollowers: Boolean): Double = {
+  val avg = (nums: List[Double]) => nums.sum / nums.length
+
+  val countersList = ffData.map(t3 => (t3._2, t3._3))
+  if (isFollowers)
+    avg(countersList.flatMap(t2 => List(t2._1))).toInt
+  else
+    avg(countersList.flatMap(t2 => List(t2._2))).toInt
+}
+
+def retwet (text: String): Boolean = text.toLowerCase.startsWith("rt")
+
+val textClassify = values.map(tweet => UserTweet(tweet.fromUser,
+  tweet.text, retwet(tweet.text)))
+  .groupBy(userT => (userT.username, userT.isRt))
+  .map({case (k, v) => (k , v.length)})
+
+val user_followers = values.map(tweet => (tweet.fromUser,
+  tweet.userFollowersCount, tweet.userFriendsCount))
+  .groupBy(_._1)
+  .map(kv => (kv._1,
+    processFFCounters(kv._2, true),
+    processFFCounters(kv._2, false),
+    textClassify.get((kv._1, false)).getOrElse(0),
+    textClassify.get((kv._1, true)).getOrElse(0)
+  ))
+
+val outUactivity = java.io.File.createTempFile("user_activity.csv", "csv")
+
+val writerUactivity = outUactivity.asCsvWriter[(String, Double, Double, Int, Int)](rfc
+  .withHeader("user", "friendcount", "followercount", "tweet", "retweet"))
+user_followers.foreach(writerUactivity.write(_))
+writerUactivity.close()
+```
 <h3>Ejercicio 10</h3>
 <p>
     El décimo ejercicio pide obtener el número de veces que un usuario haya sido mencionado 
@@ -327,3 +500,19 @@ scala.util.{Try, Success, Failure}
     convirtiéndolo en un diccionario y crear un archivo temporal en el que se encuentre la 
     llave del diccionario y su longitud
 </p>
+
+```scala
+//Tenth Sentece
+
+val user_mentioned = values.flatMap(tweet => ujson.read(tweet.entitiesStr)
+  .obj("user_mentions").arr).map(ht => ht.obj("screen_name")
+  .str.toLowerCase.trim).groupBy(identity).map({case (k, v) => (k, v.length)})
+
+val outUMentions = java.io.File.createTempFile("user_mentioned.csv", "csv")
+
+val writerUMentions = outUMentions.asCsvWriter[(String, Int)](rfc.withHeader("user_mentioned", "count"))
+
+user_mentioned.foreach(writerUMentions.write(_))
+
+writerUMentions.close()
+```
