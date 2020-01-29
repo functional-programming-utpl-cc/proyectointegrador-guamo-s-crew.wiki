@@ -46,7 +46,9 @@
     acción similar, pero de manera más limitada.
     <br><br>
 </p>
-
+```scala
+scala.util.{Try, Success, Failure}
+```
 <h3>Algoritmo</h3>
 
 <p>
