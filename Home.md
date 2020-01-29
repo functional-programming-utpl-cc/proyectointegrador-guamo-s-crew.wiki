@@ -45,8 +45,8 @@
     crear funciones extra.  Como dato a destacar existe la función nativa Either cumple una
     acción similar, pero de manera más limitada.
     <br><br>
-    <b>Scala.collection.immutable.ListMap:</b> En primer lugar es necesario explicar que es un listMap. Esta es una clase 
-    que transforma una estructura basada en listas en un diccionario al no tener dependencias externas se puede importar al 
+    <b>Scala.collection.immutable.ListMap:</b> En primer lugar es necesario explicar que es un listMap. Esta es una clase
+    que transforma una estructura basada en listas en un diccionario al no tener dependencias externas se puede importar al
     proyecto directamente. Cabe recalcar que esta estructura funciona solo para un pequeña cantidad de elementos.
 </p>
 
@@ -76,15 +76,16 @@ import kantan.csv.java8.localDateTimeDecoder
     <br><br>
     Posteriormente se modifica la estructura por defecto que tiene la libreria localDateTime por
     la establecida anteriormente y se puebla tweet por lectura de csv.
-<br><br>
+    <br><br>
     Como todo dataset no toda la información se encuentra en una condición optima para trabajar
     o en un formato semejante al resto de la información, es por eso que cuando se realiza
-    la lectura de datos se generan dos casos, el primero right en donde se almacena la información
-    que cumple con las condiciones y left el cual contiene la información fallida.
+    la lectura de datos se generan dos casos, el primero <i>right</i> en donde se almacena la información
+    que cumple con las condiciones y <i>left</i> el cual contiene la información fallida.
     <br><br>
     Para poder acceder al caso right se debe emplear el método <i>collect</i> el cual tiene
     como lógica tomar una función parcial como parámetro y aplicarlo a una colección de datos,
-    creando asi otra colección de datos pero con la información que cumple el parametro.
+    creando asi otra colección de datos pero con la información que cumple el parametro. En este caso de los 18501
+    registros inciales después del tratamiento pasaron a ser 18400 datos correctos y 101 datos incorrectos.
 </p>
 
 <h2>Solución de Ejercicios</h2>
@@ -139,8 +140,8 @@ import kantan.csv.java8.localDateTimeDecoder
 // organizar retweet por día
 
 val retweetperDay = ListMap(values.filter(tweet => tweet.text.startsWith("RT"))
-  .map(tweet => tweet.time.getDayOfMonth).groupBy(identity).map({case(k, v) => (k, v.length)})
-  .toSeq.sortWith(_._1 > _._1): _*)
+.map(tweet => tweet.time.getDayOfMonth).groupBy(identity).map({case(k, v) => (k, v.length)})
+.toSeq.sortWith(_._1 > _._1): _*)
 val out2 = java.io.File.createTempFile("retweetperDay.csv", "csv")
 val retweetcsv = out2.asCsvWriter[(Int, Int)](rfc.withHeader("Day", "Retweet N") )
 retweetperDay.foreach(retweetcsv.write(_) )
@@ -148,8 +149,8 @@ retweetcsv.close()
 
 // Organizar tweet por día
 val tweetperDay = ListMap(values.filterNot(tweet => tweet.text.startsWith("RT"))
-  .map(tweet => tweet.time.getDayOfMonth).groupBy(identity).map({case(k, v) => (k, v.length)})
-  .toSeq.sortWith(_._1 > _._1): _*)
+.map(tweet => tweet.time.getDayOfMonth).groupBy(identity).map({case(k, v) => (k, v.length)})
+.toSeq.sortWith(_._1 > _._1): _*)
 val out3 = java.io.File.createTempFile("tweetperDay.csv", "csv")
 val tweetcsv = out3.asCsvWriter[(Int, Int)](rfc.withHeader("Day", "Tweet N") )
 tweetperDay.foreach(tweetcsv.write(_) )
@@ -165,7 +166,7 @@ tweetcsv.close()
     <i>getDayOfMonth</i> para obtener el dia del mes en el que se publicó el Re tweets. En lugar de
     utilizar este comando se lo sustituirá por <i>getHour</i>, su función es parecida, pero este
     extraerá la hora del dia en el que fue publicado el Re tweet y no el día del mes.
-<br><br>
+    <br><br>
     En la segunda parte del ejercicio para obtener la hora y el número de tweets publicados,
     una vez más la resolución será la misma que en el primer ejercicio. Se reemplaza el
     comando <i>filter</i> por <i>filterNot</i> para obtener los tweets en lugar de los Re tweets y el
@@ -178,8 +179,8 @@ tweetcsv.close()
 
 // Organizar retweet por hora
 val retweetperHour = ListMap(values.filter(tweet => tweet.text.startsWith("RT"))
-  .map(tweet => tweet.time.getHour).groupBy(identity).map({case(k, v) => (k, v.length)})
-  .toSeq.sortWith(_._1 > _._1): _*)
+.map(tweet => tweet.time.getHour).groupBy(identity).map({case(k, v) => (k, v.length)})
+.toSeq.sortWith(_._1 > _._1): _*)
 val retweetHour = retweetperHour.map(x=> x._2).sum
 val out4 = java.io.File.createTempFile("retweetperHour.csv", "csv")
 val retweetHourcsv = out4.asCsvWriter[(Int, Int)](rfc.withHeader("Hour", "Retweet N") )
@@ -188,8 +189,8 @@ retweetHourcsv.close()
 
 // Organizar tweet por hora
 val tweetperHour = ListMap(values.filterNot(tweet => tweet.text.startsWith("RT"))
-  .map(tweet => tweet.time.getHour).groupBy(identity).map({case(k, v) => (k, v.length)})
-  .toSeq.sortWith(_._1 > _._1): _*)
+.map(tweet => tweet.time.getHour).groupBy(identity).map({case(k, v) => (k, v.length)})
+.toSeq.sortWith(_._1 > _._1): _*)
 val tweetHour = tweetperHour.map(x=> x._2).sum
 val out5 = java.io.File.createTempFile("tweetperHour.csv", "csv")
 val tweetHourcsv = out5.asCsvWriter[(Int, Int)](rfc.withHeader("Hour", "Tweet N") )
@@ -214,8 +215,8 @@ tweetHourcsv.close()
 
 ```scala
 val apps = ListMap(values.filterNot(tweet => tweet.text.startsWith("RT"))
-  .map(tweet => tweet.source.split (">").toList).groupBy(identity)
-  .map({case(k, v) => (k, v.length)}).toSeq.sortWith(_._2 > _._2): _*)
+.map(tweet => tweet.source.split (">").toList).groupBy(identity)
+.map({case(k, v) => (k, v.length)}).toSeq.sortWith(_._2 > _._2): _*)
 
 val out6 = java.io.File.createTempFile("apps.csv", "csv")
 
@@ -260,7 +261,7 @@ appsCsv.close()
 // Fourth Sentence distribución de hashtags
 
 val hashtagsN = values.map(tweet => ujson.read(tweet.entitiesStr).obj("hashtags").arr.length)
-  .groupBy(identity).map({case (k, v) => (k, v.length)})
+.groupBy(identity).map({case (k, v) => (k, v.length)})
 
 val outHashtags = java.io.File.createTempFile("hashtagsN.csv", "csv")
 
@@ -298,8 +299,8 @@ writerHashtags.close()
 
 // Manejo de json y uso del objeto media usando Try
 val mediaN = values.map(tweet => Try{ujson.read(tweet.entitiesStr).obj("media").arr.length}).map(result => result match{
-  case Success(s) => s
-  case Failure(e) => 0
+case Success(s) => s
+case Failure(e) => 0
 }).groupBy(identity).map({case (k, v) => (k, v.length)})
 
 //Creación de un archivo temporal
@@ -321,7 +322,7 @@ writerMedia.close()
     R= 1 La relación es perfecta<br><br>
     Para poder realizar esta prueba, primero se debe determinar las variables a validar,
     en este caso se quiere saber que correlación existe entre los seguidores que tiene un
-    usuario (Followers) y sus amigos (Friends). Una vez hallado esto se procede a obtener
+    usuario (<i>Followers</i>) y sus amigos (<i>Friends</i>). Una vez hallado esto se procede a obtener
     los datos marginales que son la suma de todos los miembros de las columnas por separado
     y divididas por el tamaño de la columna<br><br>
     Como se puede ver en la ilustración se procedió a hacer un mapeo del dataset en las
@@ -357,17 +358,17 @@ writerMedia.close()
 
 //Cálculo de la media marginal
 val friendsMarginal = values.map(tweet => tweet.userFriendsCount).sum /
-  values.length.toDouble
+values.length.toDouble
 val followersMarginal = values.map(tweet => tweet.userFollowersCount).sum /
-  values.length.toDouble
+values.length.toDouble
 
 //Cálculo de la desviación
 val friendsDesv =math.sqrt((values.map(tweet => math.pow(tweet.userFriendsCount,2)).sum) /
-  values.length.toDouble -
-  math.pow(friendsMarginal,2))
+values.length.toDouble -
+math.pow(friendsMarginal,2))
 val followersDesv =math.sqrt((values.map(tweet => math.pow(tweet.userFollowersCount,2)).sum) /
-  values.length.toDouble -
-  math.pow(followersMarginal,2))
+values.length.toDouble -
+math.pow(followersMarginal,2))
 
 //Cálculo de la covarianza
 val covarianza = values.map(tweet => tweet.userFriendsCount * tweet.userFollowersCount).sum /
@@ -402,6 +403,7 @@ writerPearson.close()
     recibirá esta función, en este caso serán dos datos el primero es de tipo List[Tuple3[String, Double, Double]], es
     decir una lista de tuplas. Cada una de las tuplas contendrá tres datos los cuales son string, double y una vez más
     double. El segundo dato que recibirá la función fue de tipo Boolean.
+    <br><br>
     3. Dentro de la función, se creó una función lambda, la cual sirve para calcular el promedio de estudiantes y
     seguidores, se especifica que recibirá una lista de Doubles, y que debe sumar cada uno de los datos de la lista y
     dividirlos para el tamaño de esta.
@@ -418,7 +420,7 @@ writerPearson.close()
     <br><br>
     6. Después de crear la función que obtendrá el promedio de amigos y seguidores de cada usuario ahora se debe crear una
     función que separe los tweets de los retweets. Esta función solo recibirá un dato tipo String. A este dato tipo
-    String se le pondrán los comandos toLowerCase para convertirlo en minúsculas y luego el comando startsWith y “rt”
+    String se le pondrán los comandos toLowerCase para convertirlo en minúsculas y luego el comando <i>startsWith</i> y “rt”
     entre paréntesis, de esta manera si cumple con esta condición significa que es un retweet y en caso de que no se
     cumpla significa que es un tweet.
     <br><br>
@@ -432,21 +434,21 @@ writerPearson.close()
     7.2. Actualmente tenemos una lista de tuplas que tiene tres columnas, usuario, tweets y un dato Boolean que puede
     ser true o false. Si es true significa que es un retweets si es false es un tweet.
     <br><br>
-    7.3. Utilizando groupBy se agruparon los datos por el nombre de usuario y un dato Boolean. Ahora se tiene un mapa
+    7.3. Utilizando <i>groupBy</i> se agruparon los datos por el nombre de usuario y un dato Boolean. Ahora se tiene un mapa
     que como llave se tiene la estructura (usuario, true) o (usuario, false) y como llave los tweets que cumplen
     con esta llave.
     <br><br>
-    7.4. Por último, se utiliza map para recorrer cada uno de los datos del mapa y utilizando length se obtiene un mapa
+    7.4. Por último, se utiliza <i>map</i> para recorrer cada uno de los datos del mapa y utilizando <i>length</i> se obtiene un mapa
     que tiene como llave la estructura especificada en el paso anterior y como valor un número que contiene cuantas <br>
     veces se repitió esta estructura.
     <br><br>
     8. Por último, para crear una lista de tuplas, las cuales contengan los datos requeridos por el problema, para empezar,
-    se utiliza map para traer los datos del usuario, seguidores y amigos. Utilizando groupBy se utiliza se agrupa estos
+    se utiliza <i>map</i> para traer los datos del usuario, seguidores y amigos. Utilizando <i>groupBy</i> se utiliza se agrupa estos
     datos por el nombre de usuario de esta manera se crea un mapa que tiene como llave el usuario y como valor una tupla
-    de tres datos con el nombre de usuario, el número de seguidores y el número de amigos. Una vez más utiliza map para
+    de tres datos con el nombre de usuario, el número de seguidores y el número de amigos. Una vez más utiliza <i>map</i> para
     crear una lista con el primer dato el nombre de usuario, para el segundo dato se envía la tupla y true a la función
     del paso dos para obtener el promedio de numero de amigos, para el tercer dato se utiliza una vez más la función de
-    paso dos, pero esta vez se le envía false en lugar de true. Para el cuarto dato se utiliza get para del mapa creado
+    paso dos, pero esta vez se le envía false en lugar de true. Para el cuarto dato se utiliza <i>get</i> para del mapa creado
     en el paso siete y se pide el valor que cumpla con la estructura (usuario, false) y en caso de que no existe
     devuelva cero. De la misma manera para el quinto dato, pero la estructura que se pide será (usuario, true).
 </p>
@@ -456,50 +458,50 @@ writerPearson.close()
 case class UserTweet(username: String, text: String, isRt: Boolean)
 
 def processFFCounters (ffData: List[Tuple3[String, Double, Double]],
-                       isFollowers: Boolean): Double = {
-  val avg = (nums: List[Double]) => nums.sum / nums.length
+isFollowers: Boolean): Double = {
+val avg = (nums: List[Double]) => nums.sum / nums.length
 
-  val countersList = ffData.map(t3 => (t3._2, t3._3))
-  if (isFollowers)
-    avg(countersList.flatMap(t2 => List(t2._1))).toInt
-  else
-    avg(countersList.flatMap(t2 => List(t2._2))).toInt
+val countersList = ffData.map(t3 => (t3._2, t3._3))
+if (isFollowers)
+avg(countersList.flatMap(t2 => List(t2._1))).toInt
+else
+avg(countersList.flatMap(t2 => List(t2._2))).toInt
 }
 
 def retwet (text: String): Boolean = text.toLowerCase.startsWith("rt")
 
 val textClassify = values.map(tweet => UserTweet(tweet.fromUser,
-  tweet.text, retwet(tweet.text)))
-  .groupBy(userT => (userT.username, userT.isRt))
-  .map({case (k, v) => (k , v.length)})
+tweet.text, retwet(tweet.text)))
+.groupBy(userT => (userT.username, userT.isRt))
+.map({case (k, v) => (k , v.length)})
 
 val user_followers = values.map(tweet => (tweet.fromUser,
-  tweet.userFollowersCount, tweet.userFriendsCount))
-  .groupBy(_._1)
-  .map(kv => (kv._1,
-    processFFCounters(kv._2, true),
-    processFFCounters(kv._2, false),
-    textClassify.get((kv._1, false)).getOrElse(0),
-    textClassify.get((kv._1, true)).getOrElse(0)
-  ))
+tweet.userFollowersCount, tweet.userFriendsCount))
+.groupBy(_._1)
+.map(kv => (kv._1,
+processFFCounters(kv._2, true),
+processFFCounters(kv._2, false),
+textClassify.get((kv._1, false)).getOrElse(0),
+textClassify.get((kv._1, true)).getOrElse(0)
+))
 
 val outUactivity = java.io.File.createTempFile("user_activity.csv", "csv")
 
 val writerUactivity = outUactivity.asCsvWriter[(String, Double, Double, Int, Int)](rfc
-  .withHeader("user", "friendcount", "followercount", "tweet", "retweet"))
+.withHeader("user", "friendcount", "followercount", "tweet", "retweet"))
 user_followers.foreach(writerUactivity.write(_))
 writerUactivity.close()
 ```
 <h3>Ejercicio 10</h3>
 <p>
-    El décimo ejercicio pide obtener el número de veces que un usuario haya sido mencionado 
-    en un tweet. Para esto es necesario usar el método flatmap el cual combina el 
-    funcionamiento de un método map con el método flatten, con esto se procede 
-    a realizar una lectura del json utilizando la lógica de los ejercicios 4 al 6 
+    El décimo ejercicio pide obtener el número de veces que un usuario haya sido mencionado
+    en un tweet. Para esto es necesario usar el método <i>flatmap</i> el cual combina el
+    funcionamiento de un método <i>map</i> con el método <i>flatten</i>, con esto se procede
+    a realizar una lectura del json utilizando la lógica de los ejercicios 4 al 6
     hasta la conversión a arreglo llamando<br><br>
-    al objeto “user_mentions” . Se procede a realizar otro map para poder convertir el 
-    arreglo en un objeto, acceder al objeto “screen_name”, agrupar los datos según este, 
-    convirtiéndolo en un diccionario y crear un archivo temporal en el que se encuentre la 
+    al objeto “user_mentions” . Se procede a realizar otro map para poder convertir el
+    arreglo en un objeto, acceder al objeto “screen_name”, agrupar los datos según este,
+    convirtiéndolo en un diccionario y crear un archivo temporal en el que se encuentre como valores la
     llave del diccionario y su longitud
 </p>
 
@@ -507,8 +509,8 @@ writerUactivity.close()
 //Tenth Sentece
 
 val user_mentioned = values.flatMap(tweet => ujson.read(tweet.entitiesStr)
-  .obj("user_mentions").arr).map(ht => ht.obj("screen_name")
-  .str.toLowerCase.trim).groupBy(identity).map({case (k, v) => (k, v.length)})
+.obj("user_mentions").arr).map(ht => ht.obj("screen_name")
+.str.toLowerCase.trim).groupBy(identity).map({case (k, v) => (k, v.length)})
 
 val outUMentions = java.io.File.createTempFile("user_mentioned.csv", "csv")
 
