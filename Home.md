@@ -463,9 +463,9 @@ val avg = (nums: List[Double]) => nums.sum / nums.length
 
 val countersList = ffData.map(t3 => (t3._2, t3._3))
 if (isFollowers)
-avg(countersList.flatMap(t2 => List(t2._1))).toInt
+avg(countersList.flatMap(t2 => List(t2._1)))
 else
-avg(countersList.flatMap(t2 => List(t2._2))).toInt
+avg(countersList.flatMap(t2 => List(t2._2)))
 }
 
 def retwet (text: String): Boolean = text.toLowerCase.startsWith("rt")
