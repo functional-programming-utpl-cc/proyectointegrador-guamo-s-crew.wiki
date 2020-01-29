@@ -45,7 +45,9 @@
     crear funciones extra.  Como dato a destacar existe la función nativa Either cumple una
     acción similar, pero de manera más limitada.
     <br><br>
-    <b>Scala.collection.immutable.ListMap: </b>
+    <b>Scala.collection.immutable.ListMap:</b> En primer lugar es necesario explicar que es un listMap. Esta es una clase 
+    que transforma una estructura basada en listas en un diccionario al no tener dependencias externas se puede importar al 
+    proyecto directamente. Cabe recalcar que esta estructura funciona solo para un pequeña cantidad de elementos.
 </p>
 
 ```scala
