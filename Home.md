@@ -573,15 +573,18 @@ writerUMentions.close()
     Para la visualización solo se presentaron los datos de usuarios que tenían más de 100 meciones. Se obtuvo tan solo 25 
     usuarios tienen más de 100 meciones, los cuales representan el 0.699% del total de usuarios, mientras que los usuarios 
     que obtuvieron menos de 100 menciones son 3549, los cuales representan el 99.27% del total.
-    Para obtener estos datos se utilizaron las siguieron los siguientes pasos:
+    Para obtener estos datos se utilizaron las siguieron los siguientes pasos:<br><br>
     1. En primer lugar se utiliza la sentencia del ejercicio pero sin filtrar los datos, es decir, se omite el método 
-    <i>filter</i> que se encuentra al final de la sentencia.
-    2. Se crea una lista que contendra solamente nombres de los usuarios.
+    <i>filter</i> que se encuentra al final de la sentencia.:<br><br>
+    2. Se crea una lista que contendra solamente nombres de los usuarios.:<br><br>
     3. Seguido a esto se cuentan cuantos usuarios tuvieron una mención. Para esto, se recorre la lista anterior y se emplea 
     case en el cual se le dice, en caso de obtener un dato tipo String se devuelve un uno, a travez de esto se obtiene una 
     lista de unos por lo que simplemente se aplica el método <i>sum</i> para sumar todos estos datos y obtener cuantos 
-    usuarios tuvieron una mención.
-    4. 
+    usuarios tuvieron una mención.:<br><br>
+    4. El quinto paso es obtener la cantidad de usuarios que tuvieron mas de 100 menciones y menos de 100 menciones.:<br><br>
+    5. Por último se cálculo el porcentaje mediante la aplicación de una regla de tres, es decir, multiplicar el número de 
+    usuarios que tienen más o menos de 100 usuarios, según se requiera, se lo multiplica por 100 y se lo divide para el 
+    número total de usuarios con menciones.:<br><br>
 </p>
 
 ```scala
