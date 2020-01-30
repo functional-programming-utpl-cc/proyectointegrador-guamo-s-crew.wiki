@@ -1,4 +1,3 @@
-
 <h1 align="center"> Proyecto Integrador de Saberes</h1>
 <h2 align="center">Analisis Exploratorio de Datos</h2>
 <h3><b>Realizado por:</b><br>Edgar Guamo M. <br> Brandon Vega S.</h3>
@@ -12,9 +11,8 @@
 <p>Para poder tratar la dataSet por medio de algoritmos se decidio emplear el Lenguaje de
     Programación Funcional Scala, puesto que, fue el estudiado en el presente ciclo, por otro
     lado, el entorno de desarrollo escogido
-    fue el paquete de herramientas JetBrains Toolbox, ya que la Universidad Técnica
-    Particular de Loja tiene un convenio con la empresa permitiendo un uso total
-    de las aplicaciones.
+    fue el paquete de herramientas IntelliJ debido a que la empresa Jetbrains otorga una licencia profesional gratuita
+    a todas las instituciones educativas con páginas <i>.edu</i>
 </p>
 <h3>Librerias Necesarias:</h3>
 <p>
@@ -49,8 +47,38 @@
     <b>Scala.collection.immutable.ListMap:</b> En primer lugar es necesario explicar que es un listMap. Esta es una clase
     que transforma una estructura basada en listas en un diccionario al no tener dependencias externas se puede importar al
     proyecto directamente. Cabe recalcar que esta estructura funciona solo para una pequeña cantidad de elementos.
-</p>
+<br><br>
+<b>Vega Lite: <b>Serie de librerías que cumplen la función de crear cuadros y tablas estadísticas por medio de archivos con formato .csv.Con esta herramienta se crearán las visualizaciones las cuales posteriormente serán puestas en la wiki y página web. El formato por defecto que se usará para crear la visuzalización será: 
 
+```html5
+
+const vlSpec1 = {
+			$schema: 'https://vega.github.io/schema/vega-lite/v4.json',
+			data: {
+				"url": "data/thirdSentence/apps.csv"
+			},
+			"width": 450,
+			"height": 500,
+			mark: 'bar',
+			encoding: {
+				x: {
+					field: 'Aplicacion',
+					type: 'ordinal',
+					title: 'Aplicaciones'
+
+				},
+				y: {
+					field: 'Cantidad de Usuarios',
+					type: 'quantitative',
+					title: 'Usuarios',
+					"scale": {"domain": [1, 1186]
+					}
+				}
+			}
+		};
+		// Embed the visualization in the container with id `vis`
+		vegaEmbed('#vis1', vlSpec1);
+```
 ```scala
 import java.io.File
 import java.time.LocalDateTime
@@ -63,6 +91,7 @@ import kantan.csv.ops._
 import kantan.csv.generic._
 import kantan.csv.java8.localDateTimeDecoder
 ```
+</p>
 <h3>Algoritmo</h3>
 
 <p>
@@ -136,10 +165,6 @@ import kantan.csv.java8.localDateTimeDecoder
 </p>
 
 ```scala
-//first Sentence
-
-// organizar retweet por día
-
 val retweetperDay = ListMap(values.filter(tweet => tweet.text.startsWith("RT"))
 .map(tweet => tweet.time.getDayOfMonth).groupBy(identity).map({case(k, v) => (k, v.length)})
 .toSeq.sortWith(_._1 > _._1): _*)
@@ -148,7 +173,6 @@ val retweetcsv = out2.asCsvWriter[(Int, Int)](rfc.withHeader("Day", "Retweet N")
 retweetperDay.foreach(retweetcsv.write(_) )
 retweetcsv.close()
 
-// Organizar tweet por día
 val tweetperDay = ListMap(values.filterNot(tweet => tweet.text.startsWith("RT"))
 .map(tweet => tweet.time.getDayOfMonth).groupBy(identity).map({case(k, v) => (k, v.length)})
 .toSeq.sortWith(_._1 > _._1): _*)
@@ -181,9 +205,6 @@ tweetcsv.close()
 </p>
 
 ```scala
-//Second Sentence
-
-// Organizar retweet por hora
 val retweetperHour = ListMap(values.filter(tweet => tweet.text.startsWith("RT"))
 .map(tweet => tweet.time.getHour).groupBy(identity).map({case(k, v) => (k, v.length)})
 .toSeq.sortWith(_._1 > _._1): _*)
@@ -193,7 +214,6 @@ val retweetHourcsv = out4.asCsvWriter[(Int, Int)](rfc.withHeader("Hour", "Retwee
 retweetperHour.foreach(retweetHourcsv.write(_) )
 retweetHourcsv.close()
 
-// Organizar tweet por hora
 val tweetperHour = ListMap(values.filterNot(tweet => tweet.text.startsWith("RT"))
 .map(tweet => tweet.time.getHour).groupBy(identity).map({case(k, v) => (k, v.length)})
 .toSeq.sortWith(_._1 > _._1): _*)
@@ -272,7 +292,6 @@ appsCsv.close()
 </p>
 
 ```scala
-// Fourth Sentence distribución de hashtags
 
 val hashtagsN = values.map(tweet => ujson.read(tweet.entitiesStr).obj("hashtags").arr.length)
 .groupBy(identity).map({case (k, v) => (k, v.length)})
@@ -313,15 +332,11 @@ writerHashtags.close()
 </p>
 
 ```scala
-// Seven Sentence:
-
-// Manejo de json y uso del objeto media usando Try
 val mediaN = values.map(tweet => Try{ujson.read(tweet.entitiesStr).obj("media").arr.length}).map(result => result match{
 case Success(s) => s
 case Failure(e) => 0
 }).groupBy(identity).map({case (k, v) => (k, v.length)})
 
-//Creación de un archivo temporal
 val outMedia = java.io.File.createTempFile("media.csv", "csv")
 val writerMedia = outMedia.asCsvWriter[(Int, Int)](rfc.withHeader("mediaN", "count"))
 mediaN.foreach(writerMedia.write(_))
@@ -381,19 +396,15 @@ writerMedia.close()
     la tabla a la cual se le resta el producto de los marginas<br><br>
     Finalmente, para encontrar el coeficiente de correlación de Pearson se divide la
     covarianza por el producto de las desviaciones.
+
 </p>
 
 ```scala
-//Eighth Sentence: Cálculo Covarianza de correlación de Pearson
-
-
-//Cálculo de la media marginal
 val friendsMarginal = values.map(tweet => tweet.userFriendsCount).sum /
 values.length.toDouble
 val followersMarginal = values.map(tweet => tweet.userFollowersCount).sum /
 values.length.toDouble
 
-//Cálculo de la desviación
 val friendsDesv =math.sqrt((values.map(tweet => math.pow(tweet.userFriendsCount,2)).sum) /
 values.length.toDouble -
 math.pow(friendsMarginal,2))
@@ -401,22 +412,19 @@ val followersDesv =math.sqrt((values.map(tweet => math.pow(tweet.userFollowersCo
 values.length.toDouble -
 math.pow(followersMarginal,2))
 
-//Cálculo de la covarianza
 val covarianza = values.map(tweet => tweet.userFriendsCount * tweet.userFollowersCount).sum /
 values.length - friendsMarginal * followersMarginal
 
-//Cálculo Covarianza de correlación de Pearson
 val pearson = covarianza / (friendsDesv * followersDesv)
 
-//Coordenas para el gráfico
 val friendsFollowers = values.map(tweet => (tweet.userFriendsCount, tweet.userFollowersCount))
 
-//Creación de un archivo temporal
 val outPearson = java.io.File.createTempFile("pearson.csv", "csv")
 val writerPearson = outPearson.asCsvWriter[(Double, Double)](rfc.withHeader("x", "y"))
 friendsFollowers.foreach(writerPearson.write(_))
 writerPearson.close()
 ```
+<p> </p> 
 <h3>Visualización</h3>
 
 ![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-8.PNG)
@@ -489,7 +497,6 @@ writerPearson.close()
 </p>
 
 ```scala
-// Nineth Sentence: Comportamiento del usuario
 case class UserTweet(username: String, text: String, isRt: Boolean)
 
 def processFFCounters (ffData: List[Tuple3[String, Double, Double]],
@@ -503,7 +510,7 @@ else
 avg(countersList.flatMap(t2 => List(t2._2)))
 }
 
-def retwet (text: String): Boolean = text.toLowerCase.startsWith("rt")
+def retwet (text: String): Boolean = text.startsWith("RT")
 
 val textClassify = values.map(tweet => UserTweet(tweet.fromUser,
 tweet.text, retwet(tweet.text)))
@@ -546,8 +553,6 @@ writerUactivity.close()
 </p>
 
 ```scala
-//Tenth Sentece
-
 val user_mentioned = values.flatMap(tweet => ujson.read(tweet.entitiesStr)
 .obj("user_mentions").arr).map(ht => ht.obj("screen_name")
 .str.toLowerCase.trim).groupBy(identity).map({case (k, v) => (k, v.length)})
