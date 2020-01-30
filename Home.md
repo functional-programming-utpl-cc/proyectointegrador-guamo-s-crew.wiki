@@ -1,5 +1,4 @@
 
-
 <h1 align="center"> Proyecto Integrador de Saberes</h1>
 <h2 align="center">Analisis Exploratorio de Datos</h2>
 <h3><b>Realizado por:</b><br>Edgar Guamo M. <br> Brandon Vega S.</h3>
@@ -13,7 +12,7 @@
 <p>Para poder tratar la dataSet por medio de algoritmos se decidio emplear el Lenguaje de
     Programación Funcional Scala, puesto que, fue el estudiado en el presente ciclo, por otro
     lado, el entorno de desarrollo escogido
-    fue el paquete de herramientas Intellij, ya que la Universidad Técnica
+    fue el paquete de herramientas JetBrains Toolbox, ya que la Universidad Técnica
     Particular de Loja tiene un convenio con la empresa permitiendo un uso total
     de las aplicaciones.
 </p>
