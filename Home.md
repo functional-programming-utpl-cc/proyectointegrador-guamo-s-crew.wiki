@@ -1,3 +1,5 @@
+
+
 <h1 align="center"> Proyecto Integrador de Saberes</h1>
 <h2 align="center">Analisis Exploratorio de Datos</h2>
 <h3><b>Realizado por:</b><br>Edgar Guamo M. <br> Brandon Vega S.</h3>
@@ -156,6 +158,11 @@ val tweetcsv = out3.asCsvWriter[(Int, Int)](rfc.withHeader("Day", "Tweet N") )
 tweetperDay.foreach(tweetcsv.write(_) )
 tweetcsv.close()
 ```
+
+<h3>Visualización</h3>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-1.PNG)
+
 <h3>Ejercicio 2 </h3>
 
 <p>
@@ -197,6 +204,10 @@ val tweetHourcsv = out5.asCsvWriter[(Int, Int)](rfc.withHeader("Hour", "Tweet N"
 tweetperHour.foreach(tweetHourcsv.write(_) )
 tweetHourcsv.close()
 ```
+<h3>Visualización</h3>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-2.PNG)
+
 <h3>Ejercicio 3</h3>
 
 <p>
@@ -226,6 +237,10 @@ apps.foreach(appsCsv.write(_))
 
 appsCsv.close()
 ```
+<h3>Visualización</h3>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-3.PNG)
+
 <h3>Ejercicio 4</h3>
 <p>
     En el problema número cuatro se requería obtener la distribución de hashtags, es decir,
@@ -271,6 +286,10 @@ hashtagsN.foreach(writerHashtags.write(_))
 
 writerHashtags.close()
 ```
+<h3>Visualización</h3>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-4.PNG)
+
 <h3> Ejercicio 5, 6 y 7</h3>
 <p>
     Para los siguiente tres ejercicios los cuales son: la distribución de menciones,
@@ -309,6 +328,19 @@ val writerMedia = outMedia.asCsvWriter[(Int, Int)](rfc.withHeader("mediaN", "cou
 mediaN.foreach(writerMedia.write(_))
 writerMedia.close()
 ```
+<h3>Visualizaciones</h3>
+<p>Ejercicio 5</p>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-5.PNG) 
+
+<p>Ejercicio 6</p>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-6.PNG) 
+
+<p>Ejercicio 7</p>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-7.PNG)
+
 <h3>Ejercicio 8</h3>
 <p>
     El coeficiente de correlación de Pearson es una prueba que identifica la relación entre
@@ -386,6 +418,10 @@ val writerPearson = outPearson.asCsvWriter[(Double, Double)](rfc.withHeader("x",
 friendsFollowers.foreach(writerPearson.write(_))
 writerPearson.close()
 ```
+<h3>Visualización</h3>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-8.PNG) 
+
 <h3>Ejercicio 9</h3>
 
 <p>
@@ -492,6 +528,11 @@ val writerUactivity = outUactivity.asCsvWriter[(String, Double, Double, Int, Int
 user_followers.foreach(writerUactivity.write(_))
 writerUactivity.close()
 ```
+<h3>Visualización</h3>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-9.PNG) 
+
+
 <h3>Ejercicio 10</h3>
 <p>
     El décimo ejercicio pide obtener el número de veces que un usuario haya sido mencionado
@@ -520,3 +561,7 @@ user_mentioned.foreach(writerUMentions.write(_))
 
 writerUMentions.close()
 ```
+<h3>Visualización</h3>
+
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-10.PNG) 
+
