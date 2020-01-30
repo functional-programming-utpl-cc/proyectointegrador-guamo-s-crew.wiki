@@ -555,7 +555,7 @@ writerUactivity.close()
 ```scala
 val user_mentioned = values.flatMap(tweet => ujson.read(tweet.entitiesStr)
 .obj("user_mentions").arr).map(ht => ht.obj("screen_name")
-.str.toLowerCase.trim).groupBy(identity).map({case (k, v) => (k, v.length)})
+.str.toLowerCase.trim).groupBy(identity).map({case (k, v) => (k, v.length)}).filter(_._2 > 100)
 
 val outUMentions = java.io.File.createTempFile("user_mentioned.csv", "csv")
 
@@ -569,3 +569,35 @@ writerUMentions.close()
 
 ![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-10.PNG)
 
+<p>
+    Para la visualización solo se presentaron los datos de usuarios que tenían más de 100 meciones. Se obtuvo tan solo 25 
+    usuarios tienen más de 100 meciones, los cuales representan el 0.699% del total de usuarios, mientras que los usuarios 
+    que obtuvieron menos de 100 menciones son 3549, los cuales representan el 99.27% del total.
+    Para obtener estos datos se utilizaron las siguieron los siguientes pasos:
+    1. En primer lugar se utiliza la sentencia del ejercicio pero sin filtrar los datos, es decir, se omite el método 
+    <i>filter</i> que se encuentra al final de la sentencia.
+    2. Se crea una lista que contendra solamente nombres de los usuarios.
+    3. Seguido a esto se cuentan cuantos usuarios tuvieron una mención. Para esto, se recorre la lista anterior y se emplea 
+    case en el cual se le dice, en caso de obtener un dato tipo String se devuelve un uno, a travez de esto se obtiene una 
+    lista de unos por lo que simplemente se aplica el método <i>sum</i> para sumar todos estos datos y obtener cuantos 
+    usuarios tuvieron una mención.
+    4. 
+</p>
+
+```scala
+val userForPer = values.flatMap(tweet => ujson.read(tweet.entitiesStr)
+  .obj("user_mentions").arr).map(ht => ht.obj("screen_name")
+  .str.toLowerCase.trim).groupBy(identity).map({case (k, v) => (k, v.length)})
+
+val allUsers = user_mentioned.map(x => x._1)
+
+val utotal = allUsers.map({case x: String => 1}).sum
+
+val userMoreThan100 = user_mentioned.count(_._2 > 100).toDouble
+
+val userLessThan100 = user_mentioned.count(_._2 < 100).toDouble
+
+val userPerMore100 = (userMoreThan100 * 100) / utotal
+
+val userPerLess100 = (userLessThan100 * 100) / utotal
+```
