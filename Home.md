@@ -21,7 +21,7 @@
     Para poder acceder y tratar con archivos formato csv Scala
     necesita las siguientes librerías
     <br><br>
-    <b>Java.io.File:</b> Al usar la misma máquina virtual que java (JDK) Scala puede
+    <b>Java.io.File:</b> Al usar la misma máquina virtual que java (JDK) Scala
     puede hacer uso de las librerías diseñadas para este. La librería File
     cumple con el rol de obtener la información sobre archivos y directorios facilitando la
     búsqueda del archivo ods.csv.
@@ -35,11 +35,11 @@
     de estructura json desarrollada en el lenguaje de Scala. Puesto que el código es abierto
     sufre de actualizaciones frecuentes y de una comunidad activa.
     <br>
-    Al ser una libería externa se debe descargar sus dependencias en el archivo build.sbt
+    Al ser una librería externa se debe descargar sus dependencias en el archivo build.sbt
     La versión usada para este proyecto es 0.0.6 y fue escogida por ser la más reciente y
     poder trabajar con la versión de Scala empleada (2.13).
     <br><br>
-    <b>Scala.util.try/success/failure:</b> Librerias propias de scala las cuales cumplen la función
+    <b>Scala.util.try/success/failure:</b> Librerías propias de scala las cuales cumplen la función
     de realizar una acción/función y en consecuencia responder según las especificaciones del
     usuario, enviando como respuesta datos boleanos según la estructura establecida. Su uso
     permite controlar las salidas de un algoritmo sin la obligación de editar excepciones o
@@ -48,7 +48,7 @@
     <br><br>
     <b>Scala.collection.immutable.ListMap:</b> En primer lugar es necesario explicar que es un listMap. Esta es una clase
     que transforma una estructura basada en listas en un diccionario al no tener dependencias externas se puede importar al
-    proyecto directamente. Cabe recalcar que esta estructura funciona solo para un pequeña cantidad de elementos.
+    proyecto directamente. Cabe recalcar que esta estructura funciona solo para una pequeña cantidad de elementos.
 </p>
 
 ```scala
@@ -66,10 +66,10 @@ import kantan.csv.java8.localDateTimeDecoder
 <h3>Algoritmo</h3>
 
 <p>
-    Para comenzar con el desarrollo del proyecto es necesario descargar las librerias
+    Para comenzar con el desarrollo del proyecto es necesario descargar las librerías
     previamente nombradas
     <br><br>
-    Luego de las importaciones se genera una variable cuyo contenido especifíca la ruta de
+    Luego de las importaciones se genera una variable cuyo contenido específica la ruta de
     acceso a la DataSet y otra variable para definir la estructura de la fecha
     <br><br>
     Para tener un mejor manejo y organización de la información se crea la case class <b>Tweet</b>
@@ -78,15 +78,15 @@ import kantan.csv.java8.localDateTimeDecoder
     Posteriormente se modifica la estructura por defecto que tiene la libreria localDateTime por
     la establecida anteriormente y se puebla tweet por lectura de csv.
     <br><br>
-    Como todo dataset no toda la información se encuentra en una condición optima para trabajar
+    Como todo dataset no toda la información se encuentra en una condición óptima para trabajar
     o en un formato semejante al resto de la información, es por eso que cuando se realiza
     la lectura de datos se generan dos casos, el primero <i>right</i> en donde se almacena la información
     que cumple con las condiciones y <i>left</i> el cual contiene la información fallida.
     <br><br>
     Para poder acceder al caso right se debe emplear el método <i>collect</i> el cual tiene
     como lógica tomar una función parcial como parámetro y aplicarlo a una colección de datos,
-    creando asi otra colección de datos pero con la información que cumple el parametro. En este caso de los 18501
-    registros inciales después del tratamiento pasaron a ser 18400 datos correctos y 101 datos incorrectos.
+    creando así otra colección de datos pero con la información que cumple el parámetro. En este caso de los 18501
+    registros iniciales después del tratamiento pasaron a ser 18400 datos correctos y 101 datos incorrectos.
 </p>
 
 <h2>Solución de Ejercicios</h2>
@@ -166,12 +166,12 @@ tweetcsv.close()
 
 <p>
     En el segundo ejercicio se nos pidió obtener todos los tweets y Re tweets esta vez por
-    hora del dia. La resolución de este ejercicio igual que el anterior pero solo realizando
+    hora del día. La resolución de este ejercicio igual que el anterior pero solo realizando
     un cambio por lo que se lo explicara de manera resumida.<br><br>
     Tomando la resolución del anterior ejercicio en el paso número tres se utilizó el comando
     <i>getDayOfMonth</i> para obtener el dia del mes en el que se publicó el Re tweets. En lugar de
     utilizar este comando se lo sustituirá por <i>getHour</i>, su función es parecida, pero este
-    extraerá la hora del dia en el que fue publicado el Re tweet y no el día del mes.
+    extraerá la hora del día en el que fue publicado el Re tweet y no el día del mes.
     <br><br>
     En la segunda parte del ejercicio para obtener la hora y el número de tweets publicados,
     una vez más la resolución será la misma que en el primer ejercicio. Se reemplaza el
@@ -210,7 +210,7 @@ tweetHourcsv.close()
 <h3>Ejercicio 3</h3>
 
 <p>
-    El tercer ejercicio solicita enlistar las aplicaciones con las que se realizo los tweets,
+    El tercer ejercicio solicita enlistar las aplicaciones con las que se realizó los tweets,
     al momento de aplicar la lógica del segundo ejercicio con la sustitución de
     <i>tweet.time.getHour</i> por <i>tweet.source</i> puesto que la información necesaria se encuentra en
     la columna source, se reconoció la existencia de una url dentro del <i>String</i><br><br>
@@ -218,7 +218,7 @@ tweetHourcsv.close()
     el cual separa un <i>String</i> en arreglos en función de un carácter el cual establece el
     usuario, en este caso “>”. Una vez separado los datos la lista pasa a convertir en un
     arreglo por lo que se puede acceder a la posición (1), el cual contiene el nombre de la
-    aplicación que se uso para publicar el tweet más el carácter “</a>”, para eliminar los
+    aplicación que se usó para publicar el tweet más el carácter “</a>”, para eliminar los
     caracteres sobrantes se empleó el método <i>replace</i> el cual cambia una serie de
     caracteres por otro en este caso un espacio vacío.
 </p>
@@ -330,11 +330,11 @@ writerMedia.close()
 <h3>Visualizaciones</h3>
 <p>Ejercicio 5</p>
 
-![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-5.PNG) 
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-5.PNG)
 
 <p>Ejercicio 6</p>
 
-![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-6.PNG) 
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-6.PNG)
 
 <p>Ejercicio 7</p>
 
@@ -419,7 +419,7 @@ writerPearson.close()
 ```
 <h3>Visualización</h3>
 
-![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-8.PNG) 
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-8.PNG)
 
 <h3>Ejercicio 9</h3>
 
@@ -529,7 +529,7 @@ writerUactivity.close()
 ```
 <h3>Visualización</h3>
 
-![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-9.PNG) 
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-9.PNG)
 
 
 <h3>Ejercicio 10</h3>
@@ -562,5 +562,5 @@ writerUMentions.close()
 ```
 <h3>Visualización</h3>
 
-![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-10.PNG) 
+![](https://github.com/functional-programming-utpl-cc/proyectointegrador-guamo-s-crew/blob/master/imagenes-wiki/ejercicio-10.PNG)
 
