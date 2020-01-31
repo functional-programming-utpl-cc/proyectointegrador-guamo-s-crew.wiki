@@ -401,7 +401,8 @@ writerMedia.close()
     userFollowersCount y sumar los resultados para posteriormente dividirla por el tamaño de
     la tabla a la cual se le resta el producto de los marginas<br><br>
     Finalmente, para encontrar el coeficiente de correlación de Pearson se divide la
-    covarianza por el producto de las desviaciones.
+    covarianza por el producto de las desviaciones.<br><br> Al aplicar esta formula a la dataset dio comoresultado <b>0,07927509785463348</b>, es decir, la relación entre las variables es casi nula. 
+
 
 </p>
 
