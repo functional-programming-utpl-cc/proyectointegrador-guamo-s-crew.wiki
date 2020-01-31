@@ -51,7 +51,11 @@
     <b>Vega Lite: </b>Serie de librerías que cumplen la función de crear cuadros y tablas estadísticas por medio de archivos 
     con formato .csv.Con esta herramienta se crearán las visualizaciones las cuales posteriormente serán puestas en la wiki 
     y página web. El formato por defecto que se usará para crear la visuzalización será:<br><br>
-
+    <b>Upickle: </b>Esta es una librería cuya función principal es la serialización de datos con formato JSON y binario, es 
+    decir facilita la lectura de este tipo de datos. Además, gracias a esta librería la lectura de datos con formato JSON 
+    es más rápida y eficiente, es más fácil de entender para usuarios nuevos gracias a la amplitud de su documentaciín API. 
+    Cabe recalcar que fue creada exclusivamente para el lenguaje de programación Scala, aunque puede ser utilizada por 
+    otros lenguajes, como Python, Ruby y JavaScript.
 ```html5
 
 const vlSpec1 = {
