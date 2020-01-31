@@ -48,7 +48,9 @@
     que transforma una estructura basada en listas en un diccionario al no tener dependencias externas se puede importar al
     proyecto directamente. Cabe recalcar que esta estructura funciona solo para una pequeña cantidad de elementos.
 <br><br>
-<b>Vega Lite: <b>Serie de librerías que cumplen la función de crear cuadros y tablas estadísticas por medio de archivos con formato .csv.Con esta herramienta se crearán las visualizaciones las cuales posteriormente serán puestas en la wiki y página web. El formato por defecto que se usará para crear la visuzalización será: 
+    <b>Vega Lite:</b>Serie de librerías que cumplen la función de crear cuadros y tablas estadísticas por medio de archivos 
+    con formato .csv.Con esta herramienta se crearán las visualizaciones las cuales posteriormente serán puestas en la wiki 
+    y página web. El formato por defecto que se usará para crear la visuzalización será: :<br><br>
 
 ```html5
 
